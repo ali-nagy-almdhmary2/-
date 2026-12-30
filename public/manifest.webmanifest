@@ -1,0 +1,12 @@
+{
+  "name": "دومينو علي البطل",
+  "short_name": "علي البطل",
+  "description": "لعبة دومينو عربية واقعية للهواتف الذكية (Android/iOS) تدعم اللعب ضد الكمبيوتر أو 2-4 لاعبين محلياً.",
+  "lang": "ar",
+  "dir": "rtl",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#160e0a",
+  "theme_color": "#160e0a",
+  "orientation": "any"
+}

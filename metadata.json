@@ -1,0 +1,6 @@
+{
+  "name": "دومينو القهوة — لعبة دومينو واقعية",
+  "description": "لعبة دومينو عربية واقعية تدعم 2 أو 4 لاعبين مع بنك السحب والفرق وجمع الخمسات ودليل معماري متكامل للشبكة المحلية بدون إنترنت.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

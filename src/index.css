@@ -1,0 +1,166 @@
+@import "tailwindcss";
+
+:root {
+  --font-display: "Cairo", "Tajawal", system-ui, -apple-system, sans-serif;
+  --font-body: "Tajawal", "Cairo", system-ui, -apple-system, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, monospace;
+}
+
+@layer base {
+  html,
+  body,
+  #root {
+    height: 100%;
+    margin: 0;
+    padding: 0;
+    font-family: var(--font-body);
+    background-color: #160e0a;
+    color: #f6efe4;
+    -webkit-font-smoothing: antialiased;
+    -webkit-tap-highlight-color: transparent;
+    overscroll-behavior: none;
+    overflow-x: hidden;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-family: var(--font-display);
+  }
+
+  pre,
+  code {
+    font-family: var(--font-mono);
+    direction: ltr;
+    text-align: left;
+  }
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Tactile ivory domino tile surfaces */
+.domino-ivory {
+  background: linear-gradient(155deg, #fffdf8 0%, #f6eedf 52%, #e8dcc4 100%);
+  box-shadow:
+    inset 0 1px 1px rgba(255, 255, 255, 0.95),
+    inset 0 -2px 3px rgba(138, 108, 69, 0.28),
+    0 5px 10px rgba(10, 6, 3, 0.45),
+    0 2px 0 #c9b798,
+    0 4px 0 #a99573;
+}
+
+.domino-ivory-flat {
+  background: linear-gradient(160deg, #fffdf9 0%, #f5ecdc 58%, #e4d6bb 100%);
+  box-shadow:
+    inset 0 1px 1px rgba(255, 255, 255, 0.92),
+    inset 0 -1px 2px rgba(120, 92, 56, 0.25),
+    0 4px 8px rgba(8, 5, 3, 0.52),
+    0 2px 0 #b8a481;
+}
+
+.domino-ivory-back {
+  background: #ffffff;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 1),
+    inset 0 -1px 2px rgba(15, 23, 42, 0.08),
+    0 4px 8px rgba(0, 0, 0, 0.45),
+    0 2px 0 #e2e8f0,
+    0 3px 0 #cbd5e1;
+}
+
+@keyframes dominoSlam {
+  0% {
+    opacity: 0.7;
+    transform: scale(1.28) translateY(-16px);
+  }
+  58% {
+    opacity: 1;
+    transform: scale(0.95) translateY(2px);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+}
+
+.animate-domino-slam {
+  animation: dominoSlam 240ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+@keyframes tableShake {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0);
+  }
+  25% {
+    transform: translate3d(-2px, 2px, 0);
+  }
+  50% {
+    transform: translate3d(2px, -1px, 0);
+  }
+  75% {
+    transform: translate3d(-1px, 1px, 0);
+  }
+}
+
+.animate-table-shake {
+  animation: tableShake 170ms ease-out;
+}
+
+@keyframes floatBubble {
+  0% {
+    opacity: 0;
+    transform: translate(-50%, 8px) scale(0.88);
+  }
+  12% {
+    opacity: 1;
+    transform: translate(-50%, 0) scale(1);
+  }
+  82% {
+    opacity: 1;
+    transform: translate(-50%, -6px) scale(1);
+  }
+  100% {
+    opacity: 0;
+    transform: translate(-50%, -18px) scale(0.92);
+  }
+}
+
+.animate-float-bubble {
+  animation: floatBubble 2400ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@keyframes scorePop {
+  0% {
+    opacity: 0;
+    transform: translate(-50%, 6px) scale(0.75);
+  }
+  20% {
+    opacity: 1;
+    transform: translate(-50%, -10px) scale(1.1);
+  }
+  80% {
+    opacity: 1;
+    transform: translate(-50%, -26px) scale(1);
+  }
+  100% {
+    opacity: 0;
+    transform: translate(-50%, -40px) scale(0.95);
+  }
+}
+
+.animate-score-pop {
+  animation: scorePop 1400ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-domino-slam,
+  .animate-table-shake,
+  .animate-float-bubble,
+  .animate-score-pop {
+    animation: none !important;
+  }
+}
